@@ -1,0 +1,40 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.06,
+              42.36
+            ],
+            [
+              -71.0588,
+              42.36
+            ],
+            [
+              -71.0588,
+              42.361
+            ],
+            [
+              -71.06,
+              42.361
+            ],
+            [
+              -71.06,
+              42.36
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "class": "vehicle_area",
+        "score": 0.92,
+        "item_id": "demo"
+      }
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cesium IDE v2</title>
+    <style>
+      html, body { margin: 0; height: 100%; font-family: Inter, system-ui, Arial, sans-serif; }
+      #app { position: absolute; inset: 0; }
+      .panel {
+        position: absolute; top: 12px; left: 12px; z-index: 10;
+        background: rgba(20,20,20,0.9); color: #fff; padding: 12px; border-radius: 8px;
+        width: 380px; max-height: 95vh; overflow: auto; box-shadow: 0 4px 18px rgba(0,0,0,0.35);
+      }
+      .panel h2 { font-size: 16px; margin: 0 0 8px; }
+      .panel h3 { font-size: 14px; margin: 12px 0 6px; color: #90caf9; }
+      .panel label { font-size: 12px; display: block; margin-top: 8px; color: #cfd8dc; }
+      .panel input, .panel button, .panel select, .panel textarea {
+        width: 100%; padding: 8px; margin-top: 4px; border-radius: 6px; border: 1px solid #333; background: #111; color: #fff;
+      }
+      .row { display: flex; gap: 8px; }
+      .row > * { flex: 1; }
+      .divider { height: 1px; background: #2c2c2c; margin: 10px 0; }
+      .small { font-size: 12px; color: #b0bec5; }
+      .btn { cursor: pointer; background: #1e88e5; border: 0; }
+      .btn.secondary { background: #546e7a; }
+      .status { margin-top: 8px; }
+      .success { color: #a5d6a7; }
+      .error { color: #ef9a9a; }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <div class="panel">
+      <h2>Layers and APIs</h2>
+      <div class="small">Add preset Optical, SAR, and Detections. Or connect to your STAC and Detections APIs.</div>
+
+      <h3>Tile Server</h3>
+      <label>TiTiler base</label>
+      <input id="tilerBase" value="http://127.0.0.1:8000" />
+
+      <div class="divider"></div>
+
+      <h3>Presets</h3>
+      <label>Optical COG URL</label>
+      <textarea id="opticalUrl" rows="2">https://github.com/cogeotiff/cog-spec/raw/master/docs/examples/image.tif</textarea>
+      <button id="btnAddOptical" class="btn">Add Optical</button>
+
+      <label>SAR COG URL</label>
+      <textarea id="sarUrl" rows="2">https://storage.googleapis.com/pdd-stac/disasters/hurricane-harvey/0831/20170831_172754_101c_3b_Visual.tif</textarea>
+      <button id="btnAddSar" class="btn">Add SAR</button>
+
+      <label>Detections GeoJSON URL</label>
+      <input id="detectionsUrl" value="/demo_detections.json" />
+      <button id="btnAddDetections" class="btn">Add Detections</button>
+
+      <div class="row" style="margin-top:6px">
+        <button id="btnClearImagery" class="btn secondary">Clear Imagery</button>
+        <button id="btnClearDetections" class="btn secondary">Clear Detections</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <h3>APIs</h3>
+      <label>STAC API base</label>
+      <input id="stacBase" placeholder="http://localhost:8001" />
+      <label>Detections API base</label>
+      <input id="detApiBase" placeholder="http://localhost:5000" />
+
+      <label>AOI BBox (W,S,E,N)</label>
+      <div class="row">
+        <input id="bboxW" placeholder="-71.2">
+        <input id="bboxS" placeholder="42.3">
+        <input id="bboxE" placeholder="-71.0">
+        <input id="bboxN" placeholder="42.4">
+      </div>
+
+      <div class="row" style="margin-top:6px">
+        <button id="btnLoadLatestFromStac" class="btn">Load Latest from STAC</button>
+        <button id="btnLoadDetectionsForItem" class="btn secondary">Load Detections for Item</button>
+      </div>
+
+      <label>Selected Item ID</label>
+      <input id="selectedItemId" readonly />
+
+      <div class="divider"></div>
+
+      <h3>Camera</h3>
+      <div class="row">
+        <input id="camW" placeholder="-71.2">
+        <input id="camS" placeholder="42.3">
+        <input id="camE" placeholder="-71.0">
+        <input id="camN" placeholder="42.4">
+      </div>
+      <button id="btnFlyTo" class="btn" style="margin-top:6px">Fly To BBox</button>
+
+      <div id="status" class="status small">Ready.</div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
